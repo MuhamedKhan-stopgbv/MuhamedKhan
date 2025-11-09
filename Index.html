@@ -1,0 +1,132 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Women for Change - STOP GBV</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to bottom, #0b0c2a, #1a1b3a);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      text-align: center;
+    }
+    h1 {
+      font-size: 3rem;
+      color: #b19cd9;
+      margin-bottom: 0.3em;
+    }
+    h2 {
+      font-size: 2rem;
+      color: #ff4f4f;
+      margin-bottom: 1em;
+    }
+    .container {
+      background-color: #12132b;
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+      width: 90%;
+      max-width: 400px;
+    }
+    input[type="file"] {
+      width: 100%;
+      margin-bottom: 15px;
+      background-color: #22244d;
+      color: #ccc;
+      border: none;
+      padding: 10px;
+      border-radius: 8px;
+    }
+    button {
+      background-color: #4b0082;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      margin: 5px;
+    }
+    button:hover {
+      background-color: #6a0dad;
+    }
+    canvas {
+      width: 100%;
+      border-radius: 10px;
+      margin-top: 10px;
+    }
+    footer {
+      position: fixed;
+      bottom: 10px;
+      right: 10px;
+      background-color: rgba(0, 0, 0, 0.7);
+      color: white;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <h1>Women for Change</h1>
+  <h2>STOP GBV!</h2>  <div class="container">
+    <input type="file" accept="image/*" id="upload">
+    <canvas id="canvas"></canvas><br>
+    <button id="apply">Apply Purple Blend</button>
+    <button id="download">Download Image</button>
+  </div>  <footer>Made By Muhamed Khan</footer>  <script>
+    const upload = document.getElementById('upload');
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+    const applyBtn = document.getElementById('apply');
+    const downloadBtn = document.getElementById('download');
+    let imageSrc = null;
+
+    upload.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        imageSrc = event.target.result;
+        drawImage();
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function drawImage() {
+      const img = new Image();
+      img.src = imageSrc;
+      img.onload = () => {
+        canvas.width = img.width;
+        canvas.height = img.height;
+        ctx.drawImage(img, 0, 0);
+      };
+    }
+
+    applyBtn.addEventListener('click', () => {
+      if (!imageSrc) return;
+      const img = new Image();
+      img.src = imageSrc;
+      img.onload = () => {
+        canvas.width = img.width;
+        canvas.height = img.height;
+        ctx.drawImage(img, 0, 0);
+        ctx.fillStyle = 'rgba(128, 0, 128, 0.4)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+      };
+    });
+
+    downloadBtn.addEventListener('click', () => {
+      const link = document.createElement('a');
+      link.download = 'WomenForChange_Purple.png';
+      link.href = canvas.toDataURL();
+      link.click();
+    });
+  </script></body>
+</html>
